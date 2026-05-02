@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HMCTS | Update Case</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' http://localhost:8080;">
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <nav class="bg-[#005ea5] text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between">
+            <h1 class="text-2xl font-bold">Update Case</h1>
+            <a href="/" class="hover:underline">← Cancel</a>
+        </div>
+    </nav>
+
+    <main class="container mx-auto mt-10 p-8 max-w-2xl bg-white shadow-lg rounded-lg">
+        <form id="update-case-form" class="space-y-6">
+            <input type="hidden" id="caseId">
+            
+            <div>
+                <label class="block text-sm font-bold mb-2">Case Title</label>
+                <input type="text" id="title" required class="w-full p-3 border rounded shadow-sm">
+                <div id="error-title" class="text-red-600 text-xs mt-1 hidden"></div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold mb-2">Description</label>
+                <textarea id="description" rows="4" 
+                    class="w-full p-3 border border-gray-300 rounded shadow-sm" 
+                    placeholder="Brief summary of the case proceedings..."></textarea>
+                <div id="error-description" class="text-red-600 text-xs mt-1 font-semibold hidden"></div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold mb-2">Status</label>
+                <select id="status" class="w-full p-3 border rounded shadow-sm">
+                    <!-- Statuses from your Status enum -->
+                    <option value="DRAFT">DRAFT</option>
+                    <option value="SUBMITTED">SUBMITTED</option>
+                    <option value="HEARING">HEARING</option>
+                    <option value="CLOSED">CLOSED</option>
+                    <option value="DELETED">DELETED</option>
+                </select>
+                <div id="error-status" class="text-red-600 text-xs mt-1 font-semibold hidden"></div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold mb-2">Due Date</label>
+                <input type="datetime-local" id="dueDate" required class="w-full p-3 border rounded shadow-sm">
+                <div id="error-dueDate" class="text-red-600 text-xs mt-1 hidden"></div>
+            </div>
+
+            <button type="submit" class="bg-[#005ea5] text-white px-8 py-3 rounded font-bold hover:bg-blue-800">
+                Update Case
+            </button>
+        </form>
+    </main>
+    <script type="module" src="/src/pages/update-case.ts"></script>
+</body>
+</html>
